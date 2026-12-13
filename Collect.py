@@ -1,30 +1,57 @@
-import csv,json,os,time,datetime,urllib.parse,urllib.request
-T={"gold":"gold price","oil":"crude oil","natgas":"natural gas","fed":"Federal Reserve","dollar":"US dollar","euro":"euro","yen":"Japanese yen","bitcoin":"bitcoin","ethereum":"ethereum","sp500":"S&P 500","nasdaq":"Nasdaq","dax":"DAX","ftse":"FTSE 100","nikkei":"Nikkei","china":"China economy","inflation":"inflation","recession":"recession","stocks":"stock market",
-"AAPL":"Apple Inc","MSFT":"Microsoft","TSLA":"Tesla","NVDA":"Nvidia","AMZN":"Amazon.com","GOOGL":"Alphabet","META":"Meta Platforms","NFLX":"Netflix","AMD":"Advanced Micro Devices","INTC":"Intel","JPM":"JPMorgan","BAC":"Bank of America","XOM":"Exxon Mobil","DIS":"Disney","BA":"Boeing","KO":"Coca-Cola","PFE":"Pfizer","WMT":"Walmart","V":"Visa"}
-def tone(q):
-    u="https://api.gdeltproject.org/api/v2/doc/doc?query="+urllib.parse.quote(chr(34)+q+chr(34))+"&mode=TimelineTone&format=json&timespan=24h"
-    x=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=40)
-    d=json.loads(x.read().decode())
-    return [p["value"] for s in d.get("timeline",[]) for p in s["data"]]
-now=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-new=not os.path.exists("tone.csv")
-f=open("tone.csv","a",newline="")
-w=csv.writer(f)
-if new:
-    w.writerow(["utc","topic","tone_1h","tone_24h","points"])
-for k,q in T.items():
-    v=None
-    for a in (1,2):
-        try:
-            v=tone(q)
-            break
-        except Exception as e:
-            print(k,"retry",type(e).__name__)
-            time.sleep(20)
-    if v:
-        w.writerow([now,k,round(sum(v[-4:])/len(v[-4:]),3),round(sum(v)/len(v),3),len(v)])
-    else:
-        w.writerow([now,k,"","",0])
+import urllib.request, urllib.parse, json, time, csv, os, sys
+from datetime import datetime, timezone
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+TOPICS = {
+    "gold": "gold price", "oil": "crude oil", "natgas": "natural gas",
+    "fed": "Federal Reserve", "dollar": "US dollar", "euro": "euro currency",
+    "yen": "Japanese yen", "bitcoin": "bitcoin", "ethereum": "ethereum",
+    "sp500": "S&P 500", "nasdaq": "Nasdaq", "dax": "DAX index",
+    "ftse": "FTSE 100", "nikkei": "Nikkei", "china": "China economy",
+    "inflation": "inflation", "recession": "recession", "stocks": "stock market",
+}
+for t in "AAPL MSFT TSLA NVDA AMZN GOOGL META NFLX AMD INTC JPM BAC XOM DIS BA KO PFE WMT V".split():
+    TOPICS[t] = t
+
+BUDGET = 600
+start = time.time()
+rows = []
+fails = 0
+
+def get(q):
+    p = urllib.parse.urlencode({"query": q, "mode": "TimelineTone", "format": "json", "timespan": "24h"})
+    u = "https://api.gdeltproject.org/api/v2/doc/doc?" + p
+    r = urllib.request.Request(u, headers={"User-Agent": UA})
+    with urllib.request.urlopen(r, timeout=15) as f:
+        return json.loads(f.read().decode("utf-8", "replace"))
+
+for name, q in TOPICS.items():
+    if time.time() - start > BUDGET:
+        print("time budget reached, stopping", flush=True)
+        break
+    try:
+        d = get(q)
+        data = d["timeline"][0]["data"]
+        v = [x["value"] for x in data]
+        if v:
+            last = v[-4:]
+            rows.append([datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), name,
+                         round(sum(last) / len(last), 3), round(sum(v) / len(v), 3), len(v)])
+            print("ok", name, len(v), flush=True)
+        else:
+            print("empty", name, flush=True)
+    except Exception as e:
+        fails += 1
+        print("fail", name, type(e).__name__, str(e)[:80], flush=True)
+        if fails >= 5 and not rows:
+            print("5 failures and no data: GDELT not reachable from here", flush=True)
+            sys.exit(1)
     time.sleep(6)
-f.close()
-print("done",now)
+
+new = not os.path.exists("tone.csv")
+with open("tone.csv", "a", newline="") as f:
+    w = csv.writer(f)
+    if new:
+        w.writerow(["utc", "topic", "tone_1h", "tone_24h", "points"])
+    w.writerows(rows)
+print("saved", len(rows), "rows", flush=True)
