@@ -13,45 +13,58 @@ TOPICS = {
 for t in "AAPL MSFT TSLA NVDA AMZN GOOGL META NFLX AMD INTC JPM BAC XOM DIS BA KO PFE WMT V".split():
     TOPICS[t] = t
 
-BUDGET = 600
+BUDGET = 1000
 start = time.time()
 rows = []
-fails = 0
+bad_in_row = 0
 
 def get(q):
     p = urllib.parse.urlencode({"query": q, "mode": "TimelineTone", "format": "json", "timespan": "24h"})
     u = "https://api.gdeltproject.org/api/v2/doc/doc?" + p
     r = urllib.request.Request(u, headers={"User-Agent": UA})
-    with urllib.request.urlopen(r, timeout=15) as f:
+    with urllib.request.urlopen(r, timeout=20) as f:
         return json.loads(f.read().decode("utf-8", "replace"))
 
-for name, q in TOPICS.items():
+items = list(TOPICS.items())
+k = datetime.now(timezone.utc).hour % len(items)
+items = items[k:] + items[:k]
+
+for name, q in items:
     if time.time() - start > BUDGET:
         print("time budget reached, stopping", flush=True)
         break
-    try:
-        d = get(q)
-        data = d["timeline"][0]["data"]
-        v = [x["value"] for x in data]
-        if v:
-            last = v[-4:]
-            rows.append([datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), name,
-                         round(sum(last) / len(last), 3), round(sum(v) / len(v), 3), len(v)])
-            print("ok", name, len(v), flush=True)
-        else:
-            print("empty", name, flush=True)
-    except Exception as e:
-        fails += 1
-        print("fail", name, type(e).__name__, str(e)[:80], flush=True)
-        if fails >= 5 and not rows:
-            print("5 failures and no data: GDELT not reachable from here", flush=True)
-            sys.exit(1)
-    time.sleep(6)
+    got = False
+    for attempt in (1, 2, 3):
+        try:
+            d = get(q)
+            data = d["timeline"][0]["data"]
+            v = [x["value"] for x in data]
+            if v:
+                last = v[-4:]
+                rows.append([datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), name,
+                             round(sum(last) / len(last), 3), round(sum(v) / len(v), 3), len(v)])
+                print("ok", name, len(v), "try", attempt, flush=True)
+            else:
+                print("empty", name, flush=True)
+            got = True
+            break
+        except Exception as e:
+            print("fail", name, "try", attempt, type(e).__name__, str(e)[:60], flush=True)
+            if attempt < 3:
+                time.sleep(30 * attempt)
+    bad_in_row = 0 if got else bad_in_row + 1
+    if bad_in_row >= 6:
+        print("6 topics in a row failed: GDELT is refusing us, stopping", flush=True)
+        break
+    time.sleep(8)
 
-new = not os.path.exists("tone.csv")
-with open("tone.csv", "a", newline="") as f:
-    w = csv.writer(f)
-    if new:
-        w.writerow(["utc", "topic", "tone_1h", "tone_24h", "points"])
-    w.writerows(rows)
+if rows:
+    new = not os.path.exists("tone.csv")
+    with open("tone.csv", "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["utc", "topic", "tone_1h", "tone_24h", "points"])
+        w.writerows(rows)
 print("saved", len(rows), "rows", flush=True)
+if not rows:
+    sys.exit(1)
