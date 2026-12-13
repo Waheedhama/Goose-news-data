@@ -1,62 +1,127 @@
-import urllib.request, urllib.parse, json, time, csv, os, sys
-from datetime import datetime, timezone
+import urllib.request, urllib.error, zipfile, io, csv, os, sys, time, re
+from datetime import datetime, timezone, timedelta
 
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+# Reads GDELT's free 15-minute news files (no API, no rate limit).
+UA = "Mozilla/5.0 (news-bot)"
+BASE = "http://data.gdeltproject.org/gdeltv2/"
+
 TOPICS = {
-    "gold": "gold price", "oil": "crude oil", "natgas": "natural gas",
-    "fed": "Federal Reserve", "dollar": "US dollar", "euro": "euro currency",
-    "yen": "Japanese yen", "bitcoin": "bitcoin", "ethereum": "ethereum",
-    "sp500": "S&P 500", "nasdaq": "Nasdaq", "dax": "DAX index",
-    "ftse": "FTSE 100", "nikkei": "Nikkei", "china": "China economy",
-    "inflation": "inflation", "recession": "recession", "stocks": "stock market",
+    "gold": ["gold"],
+    "oil": ["crude", "oil price", "oil prices", "opec", "brent"],
+    "natgas": ["natural gas", "lng"],
+    "fed": ["federal reserve", "fomc", "powell"],
+    "dollar": ["us dollar", "u s dollar", "dollar index", "greenback"],
+    "euro": ["euro", "eurozone", "ecb"],
+    "yen": ["yen", "bank of japan"],
+    "bitcoin": ["bitcoin", "btc"],
+    "ethereum": ["ethereum"],
+    "sp500": ["s p 500", "sp500", "s and p 500"],
+    "nasdaq": ["nasdaq"],
+    "dax": ["dax"],
+    "ftse": ["ftse"],
+    "nikkei": ["nikkei"],
+    "china": ["china economy", "chinese economy", "china s economy", "yuan", "pboc"],
+    "inflation": ["inflation"],
+    "recession": ["recession"],
+    "stocks": ["stock market", "stockmarket", "wall street"],
+    "AAPL": ["apple"], "MSFT": ["microsoft"], "TSLA": ["tesla"],
+    "NVDA": ["nvidia"], "AMZN": ["amazon"], "GOOGL": ["google", "alphabet"],
+    "META": ["meta platforms", "facebook", "zuckerberg"], "NFLX": ["netflix"],
+    "AMD": ["amd", "advanced micro devices"], "INTC": ["intel"],
+    "JPM": ["jpmorgan", "jp morgan"], "BAC": ["bank of america"],
+    "XOM": ["exxon", "exxonmobil"], "DIS": ["disney"], "BA": ["boeing"],
+    "KO": ["coca cola"], "PFE": ["pfizer"], "WMT": ["walmart"],
+    "V": ["visa inc", "visa mastercard", "mastercard visa"],
 }
-for t in "AAPL MSFT TSLA NVDA AMZN GOOGL META NFLX AMD INTC JPM BAC XOM DIS BA KO PFE WMT V".split():
-    TOPICS[t] = t
 
-BUDGET = 1000
-start = time.time()
-rows = []
-bad_in_row = 0
+def norm(s):
+    return " " + re.sub(r"[^a-z0-9]+", " ", s.lower()).strip() + " "
 
-def get(q):
-    p = urllib.parse.urlencode({"query": q, "mode": "TimelineTone", "format": "json", "timespan": "24h"})
-    u = "https://api.gdeltproject.org/api/v2/doc/doc?" + p
-    r = urllib.request.Request(u, headers={"User-Agent": UA})
-    with urllib.request.urlopen(r, timeout=20) as f:
-        return json.loads(f.read().decode("utf-8", "replace"))
+KEYS = {n: [norm(k) for k in ks] for n, ks in TOPICS.items()}
 
-items = list(TOPICS.items())
-k = datetime.now(timezone.utc).hour % len(items)
-items = items[k:] + items[:k]
-
-for name, q in items:
-    if time.time() - start > BUDGET:
-        print("time budget reached, stopping", flush=True)
-        break
-    got = False
+def fetch(url):
     for attempt in (1, 2, 3):
         try:
-            d = get(q)
-            data = d["timeline"][0]["data"]
-            v = [x["value"] for x in data]
-            if v:
-                last = v[-4:]
-                rows.append([datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), name,
-                             round(sum(last) / len(last), 3), round(sum(v) / len(v), 3), len(v)])
-                print("ok", name, len(v), "try", attempt, flush=True)
-            else:
-                print("empty", name, flush=True)
-            got = True
-            break
+            r = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(r, timeout=90) as f:
+                return f.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                print("missing", url, flush=True)
+                return None
+            print("fail", url, "try", attempt, e, flush=True)
         except Exception as e:
-            print("fail", name, "try", attempt, type(e).__name__, str(e)[:60], flush=True)
-            if attempt < 3:
-                time.sleep(30 * attempt)
-    bad_in_row = 0 if got else bad_in_row + 1
-    if bad_in_row >= 6:
-        print("6 topics in a row failed: GDELT is refusing us, stopping", flush=True)
-        break
-    time.sleep(8)
+            print("fail", url, "try", attempt, type(e).__name__, str(e)[:60], flush=True)
+        time.sleep(10 * attempt)
+    return None
+
+txt = fetch(BASE + "lastupdate.txt")
+if not txt:
+    print("could not read lastupdate.txt", flush=True)
+    sys.exit(1)
+gkg = [l.split()[-1] for l in txt.decode().splitlines() if l.strip().endswith(".gkg.csv.zip")]
+if not gkg:
+    print("no gkg file listed", flush=True)
+    sys.exit(1)
+t0 = datetime.strptime(gkg[0].rsplit("/", 1)[1][:14], "%Y%m%d%H%M%S")
+
+sums = {n: 0.0 for n in TOPICS}
+counts = {n: 0 for n in TOPICS}
+files_ok = 0
+for i in range(4):
+    ts = (t0 - timedelta(minutes=15 * i)).strftime("%Y%m%d%H%M%S")
+    b = fetch(BASE + ts + ".gkg.csv.zip")
+    if not b:
+        continue
+    try:
+        z = zipfile.ZipFile(io.BytesIO(b))
+        f = io.TextIOWrapper(z.open(z.namelist()[0]), encoding="utf-8", errors="replace")
+        n_lines = 0
+        for line in f:
+            p = line.split("\t")
+            if len(p) < 24:
+                continue
+            try:
+                tone = float(p[15].split(",")[0])
+            except ValueError:
+                continue
+            hay = norm(" ".join((p[4], p[7], p[11], p[13], p[23])))
+            n_lines += 1
+            for n, ks in KEYS.items():
+                if any(k in hay for k in ks):
+                    sums[n] += tone
+                    counts[n] += 1
+        files_ok += 1
+        print("ok file", ts, n_lines, "articles", flush=True)
+    except Exception as e:
+        print("bad file", ts, type(e).__name__, str(e)[:60], flush=True)
+
+if files_ok == 0:
+    print("no news files could be read", flush=True)
+    sys.exit(1)
+
+now = datetime.now(timezone.utc).replace(tzinfo=None)
+history = {n: [] for n in TOPICS}
+if os.path.exists("tone.csv"):
+    with open("tone.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                t = datetime.strptime(r["utc"], "%Y-%m-%d %H:%M")
+                if now - t <= timedelta(hours=24) and r["topic"] in history:
+                    history[r["topic"]].append(float(r["tone_1h"]))
+            except (KeyError, ValueError):
+                pass
+
+rows = []
+stamp = now.strftime("%Y-%m-%d %H:%M")
+for n in TOPICS:
+    if counts[n] == 0:
+        print("empty", n, flush=True)
+        continue
+    t1 = sums[n] / counts[n]
+    h = history[n] + [t1]
+    rows.append([stamp, n, round(t1, 3), round(sum(h) / len(h), 3), counts[n]])
+    print("ok", n, counts[n], "articles", flush=True)
 
 if rows:
     new = not os.path.exists("tone.csv")
