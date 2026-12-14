@@ -22,3 +22,11 @@ filed_utc,ticker,company,insider,role,trade_date,shares,price,value_usd,plan_10b
 2026-12-11T18:00:49-05:00,BVS,Bioventus Inc.,NEELS GUIDO J,Director,2026-05-13,18,10.24,184,no,0001222362-26-000017,https://www.sec.gov/Archives/edgar/data/1222362/000122236226000017
 2026-12-11T18:00:49-05:00,BVS,Bioventus Inc.,NEELS GUIDO J,Director,2026-06-25,2,9.5804,19,no,0001222362-26-000017,https://www.sec.gov/Archives/edgar/data/1222362/000122236226000017
 2026-12-11T18:00:49-05:00,BVS,Bioventus Inc.,NEELS GUIDO J,Director,2026-07-21,41,11.7515,482,no,0001222362-26-000017,https://www.sec.gov/Archives/edgar/data/1222362/000122236226000017
+2026-12-14T07:22:06-05:00,OPAL,OPAL Fuels Inc.,Comora Mark S,Director; 10% owner,2026-12-10,15000,1.06,15900,no,0001628280-26-078719,https://www.sec.gov/Archives/edgar/data/1827111/000162828026078719
+2026-12-14T07:21:09-05:00,OPAL,OPAL Fuels Inc.,Comora Adam,Co-Chief Executive Officer,2026-12-10,12300,0.99,12177,no,0001628280-26-078717,https://www.sec.gov/Archives/edgar/data/1842279/000162828026078717
+2026-12-14T06:56:49-05:00,AGMB,AgomAb Therapeutics NV,Epstein David R,Director,2026-12-11,593,4.96,2941,no,0001445826-26-000024,https://www.sec.gov/Archives/edgar/data/1445826/000144582626000024
+2026-12-14T06:56:49-05:00,AGMB,AgomAb Therapeutics NV,Epstein David R,Director,2026-12-11,77,4.95,381,no,0001445826-26-000024,https://www.sec.gov/Archives/edgar/data/1445826/000144582626000024
+2026-12-14T06:42:14-05:00,ECX,ECARX Holdings Inc.,Shen Ziyu,Director; Chief Executive Officer,2026-12-11,1019300,0.9306,948561,yes,0001104659-26-136732,https://www.sec.gov/Archives/edgar/data/1861974/000110465926136732
+2026-12-14T06:10:29-05:00,BZUN,Baozun Inc.,Qiu Wenbin,Director; Chief Executive Officer,2026-12-10,6100,3.17,19337,no,0001104659-26-136711,https://www.sec.gov/Archives/edgar/data/1625414/000110465926136711
+2026-12-14T06:10:29-05:00,BZUN,Baozun Inc.,Qiu Wenbin,Director; Chief Executive Officer,2026-12-11,6250,3.25,20312,no,0001104659-26-136711,https://www.sec.gov/Archives/edgar/data/1625414/000110465926136711
+2026-12-14T06:05:05-05:00,NTHI,"NEONC TECHNOLOGIES HOLDINGS, INC.",Heshmatpour Amir F,"Director; CEO, President; 10% owner",2026-12-10,22430,1.0,22430,no,0001213900-26-129083,https://www.sec.gov/Archives/edgar/data/1443035/000121390026129083
