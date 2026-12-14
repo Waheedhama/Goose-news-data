@@ -1,4 +1,3 @@
-
 name: Smart Money
 on:
   schedule:
@@ -12,7 +11,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: python3 smart_money.py
+      - run: python3 -c "import os, smart_money as s; s.UA = os.environ['SEC_UA']; s.main()"
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
       - run: |
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
@@ -20,4 +21,3 @@ jobs:
           git diff --cached --quiet || git commit -m "smart money update"
           git pull --rebase
           git push
-          
