@@ -15,9 +15,13 @@ jobs:
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
       - run: |
+          python3 -c "import os, urllib.request as u; r = u.Request('https://www.sec.gov/files/company_tickers.json', headers={'User-Agent': os.environ['SEC_UA']}); open('sec_tickers.json', 'wb').write(u.urlopen(r, timeout=60).read())"
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+      - run: |
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
-          git add smart_money.csv smart_money_seen.txt
+          git add smart_money.csv smart_money_seen.txt sec_tickers.json
           git diff --cached --quiet || git commit -m "smart money update"
           git pull --rebase
           git push
