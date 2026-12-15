@@ -124,3 +124,6 @@ filed_utc,ticker,company,insider,role,trade_date,shares,price,value_usd,plan_10b
 2026-12-14T17:22:28-05:00,LTRX,LANTRONIX INC,Chittipeddi Sailesh,Director,2026-12-10,5000,3.85,19250,no,0001683168-26-009514,https://www.sec.gov/Archives/edgar/data/1114925/000168316826009514
 2026-12-14T17:21:35-05:00,GROV,"Grove Collaborative Holdings, Inc.",Karp Jason H.,Director,2026-12-11,20000,0.49,9800,no,0001841761-26-000135,https://www.sec.gov/Archives/edgar/data/1832413/000184176126000135
 2026-12-14T17:21:35-05:00,GROV,"Grove Collaborative Holdings, Inc.",Karp Jason H.,Director,2026-12-11,20000,0.51,10200,no,0001841761-26-000135,https://www.sec.gov/Archives/edgar/data/1832413/000184176126000135
+2026-12-14T21:23:29-05:00,SYM,Symbotic Inc.,PAGLIUCA STEPHEN G,Director,2026-12-11,68252,31.7579,2167540,no,0001628280-26-079062,https://www.sec.gov/Archives/edgar/data/1240386/000162828026079062
+2026-12-14T21:23:29-05:00,SYM,Symbotic Inc.,PAGLIUCA STEPHEN G,Director,2026-12-11,31748,32.4087,1028911,no,0001628280-26-079062,https://www.sec.gov/Archives/edgar/data/1240386/000162828026079062
+2026-12-14T21:15:03-05:00,NMM,Navios Maritime Partners L.P.,Frangou Angeliki,Director; See Remarks; 10% owner,2026-12-10,17082,86.7162,1481286,yes,0001193125-26-496528,https://www.sec.gov/Archives/edgar/data/1310495/000119312526496528
