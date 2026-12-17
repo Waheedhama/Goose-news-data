@@ -21,7 +21,7 @@ if os.path.exists(OUT):
     seen = {r["accession"] for r in csv.DictReader(open(OUT))}
 
 new = []
-for form in ("SCHEDULE 13D", "SC 13D"):
+for form in ("SCHEDULE 13D", "SC 13D", "SCHEDULE 13G", "SC 13G"):
     xml = get("https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=" + form.replace(" ", "+") + "&count=100&output=atom")
     for e in re.findall(r"<entry>(.*?)</entry>", xml, re.S):
         title = re.search(r"<title>(.*?)</title>", e, re.S)
