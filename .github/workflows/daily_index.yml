@@ -22,7 +22,7 @@ jobs:
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
           DAYS: ${{ github.event.inputs.days || '2' }}
-        run: python daily_index.py
+        run: python daily_index.py; python daily_fts.py
       - name: Commit
         run: |
           git config user.name "gg-bot"
