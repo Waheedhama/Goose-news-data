@@ -473,3 +473,7 @@ filed_utc,ticker,company,insider,role,trade_date,shares,price,value_usd,plan_10b
 2026-12-17T16:05:23-05:00,ABSI,Absci Corp,Pangalos Menelas N,Director,2026-12-16,20949,7.2,150833,no,0001672688-26-000162,https://www.sec.gov/Archives/edgar/data/1672688/000167268826000162
 2026-12-17T16:05:04-05:00,LFVN,Lifevantage Corp,Lewis Darwin,Director,2026-12-15,1820,3.68,6698,yes,0001193125-26-501286,https://www.sec.gov/Archives/edgar/data/1698767/000119312526501286
 2026-12-17T16:05:04-05:00,LFVN,Lifevantage Corp,Lewis Darwin,Director,2026-12-15,53,3.695,196,yes,0001193125-26-501286,https://www.sec.gov/Archives/edgar/data/1698767/000119312526501286
+2026-12-17T16:30:35-05:00,PYYX,"PYXUS INTERNATIONAL, INC.","Owl Creek Asset Management, L.P.",10% owner,2026-12-15,5900203,2.5,14750508,no,0000902664-26-004882,https://www.sec.gov/Archives/edgar/data/939930/000090266426004882
+2026-12-17T16:30:07-05:00,TCBX,"Third Coast Bancshares, Inc.",Bonnen Dennis,Director,2026-12-17,1500,33.47,50205,no,0001193125-26-501389,https://www.sec.gov/Archives/edgar/data/1781730/000119312526501389
+2026-12-17T16:29:59-05:00,LIF,"Life360, Inc.",Antonoff Lauren,Director; Chief Executive Officer,2026-12-16,15000,34.38,515700,no,0001581760-26-000219,https://www.sec.gov/Archives/edgar/data/1581760/000158176026000219
+2026-12-17T16:29:31-05:00,PLUG,PLUG POWER INC,Crespo Jose Luis,Director; CEO & President,2026-12-16,50000,1.005,50250,no,0001104659-26-138483,https://www.sec.gov/Archives/edgar/data/1093691/000110465926138483
