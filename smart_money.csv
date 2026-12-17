@@ -402,3 +402,6 @@ filed_utc,ticker,company,insider,role,trade_date,shares,price,value_usd,plan_10b
 2026-12-16T18:31:23-05:00,INFU,"InfuSystem Holdings, Inc",HUSS BEVERLY A,Director,2026-12-14,14700,14.3185,210482,no,0001628280-26-079857,https://www.sec.gov/Archives/edgar/data/1222352/000162828026079857
 2026-12-16T19:18:18-05:00,NREF,"NexPoint Real Estate Finance, Inc.",McGraner Matt,See Remarks,2026-12-15,12500,8.99,112375,no,0001437749-26-040073,https://www.sec.gov/Archives/edgar/data/1636187/000143774926040073
 2026-12-16T19:18:18-05:00,NREF,"NexPoint Real Estate Finance, Inc.",McGraner Matt,See Remarks,2026-12-16,10000,9.0,90000,no,0001437749-26-040073,https://www.sec.gov/Archives/edgar/data/1636187/000143774926040073
+2026-12-16T20:50:25-05:00,API,"Agora, Inc.",Zhao Bin,Director; Chief Executive Officer,2026-12-14,20057,3.5441,71084,yes,0001193125-26-500096,https://www.sec.gov/Archives/edgar/data/1802883/000119312526500096
+2026-12-16T20:50:25-05:00,API,"Agora, Inc.",Zhao Bin,Director; Chief Executive Officer,2026-12-15,23256,3.5321,82143,yes,0001193125-26-500096,https://www.sec.gov/Archives/edgar/data/1802883/000119312526500096
+2026-12-16T20:31:34-05:00,CE,Celanese Corp,Kyrish Chuck,SVP & CFO,2026-12-15,3000,41.505,124515,no,0002000660-26-000006,https://www.sec.gov/Archives/edgar/data/1306830/000200066026000006
