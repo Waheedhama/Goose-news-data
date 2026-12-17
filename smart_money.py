@@ -29,7 +29,11 @@ def latest_filings():
     for p in range(PAGES):
         url = ("https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4"
                "&owner=include&count=100&start=%d&output=atom" % (p * 100))
-        root = ET.fromstring(get(url))
+        try:  # ROBUST_20261217: one failed page no longer loses the others
+            root = ET.fromstring(get(url))
+        except Exception as _e:
+            print("page", p, "failed:", _e)
+            continue
         for e in root.findall("a:entry", ATOM):
             link = e.find("a:link", ATOM).get("href")
             m = re.search(r"/(\d{10}-\d{2}-\d{6})-index", link)
