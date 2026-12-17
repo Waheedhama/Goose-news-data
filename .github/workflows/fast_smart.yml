@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: smart-money
+  group: data-commit
   cancel-in-progress: false
 jobs:
   collect:
