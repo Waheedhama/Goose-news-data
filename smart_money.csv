@@ -540,3 +540,10 @@ filed_utc,ticker,company,insider,role,trade_date,shares,price,value_usd,plan_10b
 2026-12-17T21:12:22-05:00,TMCR,Metals Royalty Co Inc.,Paes-Braga Brian,Director; Chairman & CEO; 10% owner,2026-12-17,50391,2.6992,136015,no,0001104659-26-138682,https://www.sec.gov/Archives/edgar/data/2087398/000110465926138682
 2026-12-18T06:24:55-05:00,BZUN,Baozun Inc.,Qiu Wenbin,Director; Chief Executive Officer,2026-12-16,6250,3.18,19875,no,0001104659-26-138835,https://www.sec.gov/Archives/edgar/data/1625414/000110465926138835
 2026-12-18T06:24:55-05:00,BZUN,Baozun Inc.,Qiu Wenbin,Director; Chief Executive Officer,2026-12-17,6200,3.18,19716,no,0001104659-26-138835,https://www.sec.gov/Archives/edgar/data/1625414/000110465926138835
+2026-12-18T07:28:59-05:00,ELTK,ELTEK LTD,Nissan Yitzhak,Director,2026-12-16,23,5.3,122,yes,0001178913-26-005783,https://www.sec.gov/Archives/edgar/data/1024672/000117891326005783
+2026-12-18T07:28:59-05:00,ELTK,ELTEK LTD,Nissan Yitzhak,Director,2026-12-17,290,5.2379,1519,yes,0001178913-26-005783,https://www.sec.gov/Archives/edgar/data/1024672/000117891326005783
+2026-12-18T07:06:36-05:00,INVZ,Innoviz Technologies Ltd.,Luski Ido,Chief Operating Officer,2026-12-16,8300,1.8374,15250,no,0001178913-26-005781,https://www.sec.gov/Archives/edgar/data/1835654/000117891326005781
+2026-12-18T07:01:35-05:00,SPTX,"Seaport Therapeutics, Inc.",Torres Denice,Director,2026-05-04,2777,18.0,49986,no,0001193125-26-502104,https://www.sec.gov/Archives/edgar/data/1820278/000119312526502104
+2026-12-18T07:00:53-05:00,SPTX,"Seaport Therapeutics, Inc.",HOMBACH ROBERT J.,Director,2026-05-04,13888,18.0,249984,no,0001193125-26-502102,https://www.sec.gov/Archives/edgar/data/1496182/000119312526502102
+2026-12-18T07:00:31-05:00,SPTX,"Seaport Therapeutics, Inc.",PETERSON SANDRA E,Director,2026-05-04,16666,18.0,299988,no,0001193125-26-502099,https://www.sec.gov/Archives/edgar/data/1192752/000119312526502099
+2026-12-18T07:00:19-05:00,SPTX,"Seaport Therapeutics, Inc.",Gladstein Lana,General Counsel,2026-05-04,11111,18.0,199998,no,0001193125-26-502097,https://www.sec.gov/Archives/edgar/data/2042347/000119312526502097
