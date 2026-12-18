@@ -552,3 +552,6 @@ filed_utc,ticker,company,insider,role,trade_date,shares,price,value_usd,plan_10b
 2026-12-18T08:02:26-05:00,PYPD,PolyPid Ltd.,Akselbrad Dikla Czaczkes,Director; Chief Executive Officer,2026-12-17,4166,3.67,15289,no,0001213900-26-130687,https://www.sec.gov/Archives/edgar/data/1611842/000121390026130687
 2026-12-18T08:45:05-05:00,ELUT,ELUTIA INC.,Ferguson Matthew,CHIEF FINANCIAL OFFICER,2026-12-17,70000,1.02,71400,no,0001304079-26-000016,https://www.sec.gov/Archives/edgar/data/1304079/000130407926000016
 2026-12-18T08:36:17-05:00,LIS,LIS Technologies Inc,Yu Jiang,Director; CEO and Chairman; 10% owner,2026-12-17,41000,6.0,246000,no,0001493152-26-057296,https://www.sec.gov/Archives/edgar/data/1973276/000149315226057296
+2026-12-18T09:50:45-05:00,PYXS,"Pyxis Oncology, Inc.",GordonMD Global Investments LP,10% owner,2026-12-16,120000,2.027,243240,no,0000919574-26-008500,https://www.sec.gov/Archives/edgar/data/1782223/000091957426008500
+2026-12-18T09:50:45-05:00,PYXS,"Pyxis Oncology, Inc.",GordonMD Global Investments LP,10% owner,2026-12-17,844,2.0,1688,no,0000919574-26-008500,https://www.sec.gov/Archives/edgar/data/1782223/000091957426008500
+2026-12-18T09:43:09-05:00,FMBM,F&M BANK CORP,Wilkerson Aubrey M.,Director; CEO,2026-12-16,136,44.11,5999,no,0001850778-26-000004,https://www.sec.gov/Archives/edgar/data/740806/000185077826000004
