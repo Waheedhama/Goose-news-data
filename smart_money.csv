@@ -680,3 +680,5 @@ filed_utc,ticker,company,insider,role,trade_date,shares,price,value_usd,plan_10b
 2026-12-21T06:04:03-05:00,XTIA,"XTI Aerospace, Inc.",Evans Allan Thomas,Director,2026-12-18,100000,0.99,99000,no,0001213900-26-131091,https://www.sec.gov/Archives/edgar/data/1529113/000121390026131091
 2026-12-21T06:02:03-05:00,ELTK,ELTEK LTD,Nissan Yitzhak,Director,2026-12-18,946,5.2184,4937,yes,0001178913-26-005790,https://www.sec.gov/Archives/edgar/data/1024672/000117891326005790
 2026-12-21T06:30:14-05:00,UEC,URANIUM ENERGY CORP,Abraham Spencer,Director,2026-12-17,19000,5.2696,100122,no,0001437749-26-040376,https://www.sec.gov/Archives/edgar/data/1326633/000143774926040376
+2026-12-21T08:00:07-05:00,VANI,"Vivani Medical, Inc.",Williams Gregg,Director; 10% owner,2026-12-17,22420,1.39,31164,no,0001753926-26-002460,https://www.sec.gov/Archives/edgar/data/1266806/000175392626002460
+2026-12-21T08:00:07-05:00,VANI,"Vivani Medical, Inc.",Williams Gregg,Director; 10% owner,2026-12-18,1768,1.35,2387,no,0001753926-26-002460,https://www.sec.gov/Archives/edgar/data/1266806/000175392626002460
