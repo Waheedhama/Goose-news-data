@@ -898,3 +898,6 @@ filed_utc,ticker,company,insider,role,trade_date,shares,price,value_usd,plan_10b
 2026-12-23T06:00:32-05:00,ELTK,ELTEK LTD,Nissan Yitzhak,Director,2026-12-21,644,5.15,3317,yes,0001178913-26-005854,https://www.sec.gov/Archives/edgar/data/1024672/000117891326005854
 2026-12-23T06:00:32-05:00,ELTK,ELTEK LTD,Nissan Yitzhak,Director,2026-12-22,1800,4.79,8622,yes,0001178913-26-005854,https://www.sec.gov/Archives/edgar/data/1024672/000117891326005854
 2026-12-23T06:00:31-05:00,TSM,TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD,Hsu Kuo-Chin,VP,2026-12-21,300,359.0,107700,no,0001046179-26-000882,https://www.sec.gov/Archives/edgar/data/1046179/000104617926000882
+2026-12-23T06:27:21-05:00,OWLS,OBOOK HOLDINGS INC.,WANG HSIANG CHIH,Director,2026-12-21,10000,0.5211,5211,no,0002114118-26-000002,https://www.sec.gov/Archives/edgar/data/2025416/000211411826000002
+2026-12-23T06:18:57-05:00,YSG,Yatsen Holding Ltd,Yang Donghao,Director; Chief Financial Officer,2026-12-21,706640,0.1255,88683,no,0001193125-26-507330,https://www.sec.gov/Archives/edgar/data/1501343/000119312526507330
+2026-12-23T06:18:57-05:00,YSG,Yatsen Holding Ltd,Yang Donghao,Director; Chief Financial Officer,2026-12-22,706640,0.1248,88189,no,0001193125-26-507330,https://www.sec.gov/Archives/edgar/data/1501343/000119312526507330
