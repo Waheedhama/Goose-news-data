@@ -1256,3 +1256,5 @@ filed_utc,ticker,company,insider,role,trade_date,shares,price,value_usd,plan_10b
 2026-12-31T07:43:57-05:00,AGMB,AgomAb Therapeutics NV,Epstein David R,Director,2026-12-28,5000,5.1,25500,no,0001445826-26-000025,https://www.sec.gov/Archives/edgar/data/1445826/000144582626000025
 2026-12-31T09:03:15-05:00,YQ,17 Education & Technology Group Inc.,Liu Chang,Director; Chief Executive Officer; 10% owner,2026-12-30,3847,2.1067,8104,yes,0001193125-26-515831,https://www.sec.gov/Archives/edgar/data/1821468/000119312526515831
 2026-12-31T09:52:26-05:00,OWLS,OBOOK HOLDINGS INC.,HSIEH CHUNG HAN,Director; Chief Technology Officer,2026-12-30,1000,0.5455,546,no,0002114106-26-000004,https://www.sec.gov/Archives/edgar/data/2025416/000211410626000004
+2026-12-31T11:45:12-05:00,CRK,COMSTOCK RESOURCES INC,"Arkoma Drilling, L.P.",10% owner,2026-12-29,245098,10.2,2500000,no,0001750240-26-000007,https://www.sec.gov/Archives/edgar/data/23194/000175024026000007
+2026-12-31T11:45:12-05:00,CRK,COMSTOCK RESOURCES INC,"Arkoma Drilling, L.P.",10% owner,2026-12-30,491159,10.18,4999999,no,0001750240-26-000007,https://www.sec.gov/Archives/edgar/data/23194/000175024026000007
